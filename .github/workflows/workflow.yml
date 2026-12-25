@@ -19,7 +19,7 @@ jobs:
       - name: "Lint"
         uses: astral-sh/ruff-action@v4.1.0
         with:
-          src: './app/*.py
+          src: './app/*.py'
   unit:
     name: "Unit tests"
     runs-on: ubuntu-latest
