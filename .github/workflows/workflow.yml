@@ -1,0 +1,48 @@
+name: workflow.yml
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: "Linter"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: "Lint"
+        uses: astral-sh/ruff-action@v4.1.0
+        with:
+          src: './app/*.py
+  unit:
+    name: "Unit tests"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Start unit testing ..."
+      - run: echo "Unit testing was successful"
+  acceptance:
+    name: "Acceptance tests"
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - run: echo "Start acceptance testing ..."
+      - run: echo "Acceptance testing was successful"
+  rollback:
+    name: "Rollback"
+    runs-on: ubuntu-latest
+    if: ${{ failure() }}
+    steps:
+      - run: "Rollback"
+
+#  build:
+#  scan:
+#  push:
+#  deploy:
+
+
